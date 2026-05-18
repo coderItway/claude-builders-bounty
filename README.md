@@ -34,6 +34,44 @@ You're in the right place.
 
 ---
 
+## Destructive Bash Command Hook
+
+This repository includes a Claude Code `PreToolUse` hook for
+[bounty #3](../../issues/3). It blocks high-risk Bash commands before they run
+and writes every blocked attempt to `~/.claude/hooks/blocked.log`.
+
+Install and test it in two commands:
+
+```bash
+python3 install.py
+python3 -m unittest tests/test_block_destructive_bash.py
+```
+
+On Windows, use `py` or `python` instead of `python3` if that is how Python is
+installed.
+
+The install script copies the hook into `~/.claude/hooks/` and adds a
+`PreToolUse` hook entry for the `Bash` tool in `~/.claude/settings.json`:
+
+```text
+~/.claude/hooks/block_destructive_bash.py
+```
+
+The hook only inspects Claude Code `Bash` tool calls. Normal commands pass
+through unchanged, while these destructive patterns are blocked:
+
+- `rm -rf`
+- `DROP TABLE`
+- `TRUNCATE`
+- `git push --force` and `git push --force-with-lease`
+- `DELETE FROM` statements without a `WHERE` clause
+
+When a command is blocked, Claude receives a clear stderr message explaining
+why the command was stopped. The log entry includes an ISO timestamp, the
+attempted command, and the project path.
+
+---
+
 ## Rules
 
 - Tasks must be related to Claude Code or AI tooling
