@@ -34,6 +34,26 @@ You're in the right place.
 
 ---
 
+## Generate Changelog
+
+This repository includes a solution for [bounty #1](../../issues/1): generate a
+structured `CHANGELOG.md` from commits since the last git tag.
+
+Setup in 3 steps:
+
+1. Copy `generate_changelog.py` and `changelog.sh` into your project root.
+2. Run `bash changelog.sh` from inside a git repository.
+3. Review the generated `CHANGELOG.md` and commit it.
+
+The generator categorizes commits into `Added`, `Fixed`, `Changed`, and
+`Removed` sections. Conventional commits such as `feat:`, `fix:`, `refactor:`,
+and `remove:` are recognized, with keyword fallback for plain commit messages.
+See `examples/sample-changelog.md` for a representative sample and
+`examples/claude-builders-bounty-output.md` for output generated from this
+repository.
+
+---
+
 ## Rules
 
 - Tasks must be related to Claude Code or AI tooling
